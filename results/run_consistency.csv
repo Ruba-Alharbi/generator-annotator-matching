@@ -1,0 +1,7 @@
+Model,Comparison,Agreement (%),Cohen Kappa
+gpt,run_1 vs run_2,99.64,0.9943
+gpt,run_1 vs run_3,98.55,0.9772
+gpt,run_2 vs run_3,98.91,0.9829
+llama,run_1 vs run_2,99.28,0.9886
+llama,run_1 vs run_3,98.19,0.9715
+llama,run_2 vs run_3,98.19,0.9715

@@ -1,0 +1,5 @@
+﻿Generator,Annotator,N,Matching,Accuracy,Macro-F1,Cohen Kappa
+GPT,gpt,138,True,0.8671 ± 0.0111,0.8561 ± 0.0119,0.7953 ± 0.0170
+GPT,llama,138,False,0.7995 ± 0.0084,0.8051 ± 0.0088,0.6948 ± 0.0130
+Llama,gpt,138,False,0.8841 ± 0.0000,0.8788 ± 0.0000,0.8231 ± 0.0000
+Llama,llama,138,True,0.8696 ± 0.0072,0.8666 ± 0.0077,0.8030 ± 0.0108
