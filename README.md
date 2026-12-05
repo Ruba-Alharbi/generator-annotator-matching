@@ -42,8 +42,8 @@ A crossed 2×2 study on Saudi–English code-switched sentences:
 
 ```
 notebooks/
-  Saudi_English_Code_Switching_Dataset.ipynb    Llama sentence generation, screening, sampling, text statistics
-  Human_Annotation_Agreement.ipynb              Fleiss' κ, majority-vote gold labels, comparison with SESA-CSD labels
+  Saudi_English_Code_Switching_Dataset.ipynb    Llama sentence generation and GPT sample selection
+  Human_Annotation_Agreement.ipynb              Fleiss' κ, majority-vote gold labels, comparison with SESA-CSD labels, Table 2 text statistics
   Final_Generator_Annotator_Experiment.ipynb    GPT-4o and Llama annotation runs, metrics, regression, bootstrap, McNemar
 data/
   llama_final_sample.xlsx               the 138 Llama sentences used in the study
@@ -57,7 +57,7 @@ results/
   mcnemar_paired_comparison.csv
   run_consistency.csv
   v2_*.csv                              results for the phase-two Llama sentences only
-  confusion_matrices.pdf
+  confusion_matrices.png
 docs/
   llama_generation_protocol.docx        generation prompt, phases, and screening guide
 ```
@@ -68,11 +68,13 @@ docs/
 - Generates candidate sentences with **Llama 3.3 70B Instruct** through OpenRouter (temperature 0.7, at most 128 output tokens, one scenario per request).
 - The prompt starts with the Saudi–English prompt of Alharbi et al. (2024), followed by instructions on script and dialect, three style examples, and one scenario.
 - Two phases: 400 outputs (phase one) and 850 outputs (phase two). 148 of 1,250 outputs passed screening, and 138 form the sample. No sentence was edited.
-- Draws the 138 GPT sentences from the SESA-CSD test split (seed 42) and computes text statistics for both samples.
+- Draws the 138 GPT sentences from the SESA-CSD test split (seed 42).
+- Screening was done outside the notebooks: an AI assistant (Claude) applied the written filtering guide as a first pass, and an author decided every flagged sentence and approved the final sample. The filtering guide and the screening counts are in docs/llama_generation_protocol.docx.
 
 ### 2. `Human_Annotation_Agreement.ipynb` (human labels)
 - Reads the three annotators' files and checks they are complete.
 - Computes Fleiss' κ (overall and per source), majority-vote gold labels, and Cohen's κ against the original SESA-CSD labels, with bootstrap confidence intervals.
+- Recomputes the text statistics in Table 2 (sentence length, English share, switch points, vocative openers, question marks, type–token ratio) from the 276 sentences.
 
 ### 3. `Final_Generator_Annotator_Experiment.ipynb` (experiment)
 - Annotators: **GPT-4o** (OpenAI API) and **meta-llama/Llama-3.3-70B-Instruct-Turbo** (DeepInfra), with the same system instruction:
