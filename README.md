@@ -50,6 +50,9 @@ data/
   gold_labels.csv                       three human labels and the gold label for each sentence
 results/
   Final_Results.xlsx                    all main results
+  merged_evaluation_data.csv            each model's label for every sentence and run (1,656 rows), with the gold label
+  gpt_annotations*.csv                  GPT-4o labels for the 276 sentences, one file per run
+  llama_annotations*.csv                Llama labels for the 276 sentences, one file per run
   final_2x2_table.csv
   per_class_f1_summary.csv
   logistic_regression_results.csv
@@ -78,7 +81,7 @@ docs/
 
 ### 3. `Final_Generator_Annotator_Experiment.ipynb` (experiment)
 - Annotators: **GPT-4o** (OpenAI API) and **meta-llama/Llama-3.3-70B-Instruct-Turbo** (DeepInfra), with the same system instruction:
-  > You annotate sentiment in Saudi Arabic–English code-switched text. Return exactly one lowercase label: positive, negative, or neutral. No explanation.
+  > You annotate sentiment in Saudi Arabic--English code-switched text. Return exactly one lowercase label: positive, negative, or neutral. No explanation.
 - Runs three passes per annotator, validates the outputs, and computes the 2×2 metrics, per-class results, confusion matrices, logistic regression, bootstrap intervals, McNemar tests, and run consistency.
 
 ## How to run
